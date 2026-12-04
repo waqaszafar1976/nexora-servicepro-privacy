@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXORA ServicePro — Privacy Policy</title>
+<meta name="description" content="Privacy Policy for NEXORA ServicePro — Invoice &amp; Job Card.">
+<style>body{font:16px/1.7 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#17202a;background:#f5f7fa;margin:0}main{max-width:850px;margin:32px auto;padding:36px;background:#fff;border-radius:12px}h1,h2{line-height:1.25;color:#102a43}h2{margin-top:2em;border-bottom:1px solid #e5eaf0;padding-bottom:.4em}a{color:#145da0;overflow-wrap:anywhere}@media(max-width:600px){main{margin:0;padding:22px 18px;border-radius:0}}</style></head><body><main>
+<h1>Privacy Policy for NEXORA ServicePro — Invoice &amp; Job Card</h1>
+<p><strong>Effective Date:</strong> December 4, 2026<br><strong>Developer:</strong> NEXORA Enterprise Technologies<br><strong>Contact Email:</strong> <a href='mailto:azt807@gmail.com'>azt807@gmail.com</a><br><strong>Application Package ID:</strong> com.servicepro.app</p>
+<p><strong>Developer:</strong> NEXORA Enterprise Technologies  </p>
+<p><strong>Contact Email:</strong> azt807@gmail.com  </p>
+<p><strong>Application Package ID:</strong> com.servicepro.app</p>
+<p>NEXORA ServicePro — Invoice &amp; Job Card (“NEXORA ServicePro”, “we”, “our”, or “the app”) is an offline-first utility built for independent technicians to create estimates, job cards, invoices, and PDF documents directly on their Android device.</p>
+<h2>1. Summary: Offline-First Architecture</h2>
+<p>NEXORA ServicePro operates without mandatory user accounts, developer-managed cloud sync, or a developer-operated backend server:</p>
+<ul>
+<li>We do not require account registration or login.</li>
+<li>We do not collect, view, or store your business, customer, job, or payment records on developer servers.</li>
+<li>NEXORA ServicePro contains no advertising SDKs and no third-party analytics or crash-reporting SDKs. Optional in-app purchase support bundles the official Google Play Billing Library and its required Google Play / transport dependencies, described in Section 4.</li>
+</ul>
+<h2>2. Information You Enter Inside the App (Stored Locally on Your Device)</h2>
+<p>Information you enter is stored locally on your Android device inside the app’s private SQLite database (servicepro.db) and private app preferences (servicepro_prefs):</p>
+<ul>
+<li><strong>Business Profile:</strong> Business or technician name, phone number, WhatsApp number, city or service area, optional payment instructions (such as IBAN, JazzCash, or EasyPaisa text), and an optional business logo image (encoded locally when Pro features are unlocked).</li>
+<li><strong>Customer Records:</strong> Customer name, phone number, and address or service area.</li>
+<li><strong>Jobs, Estimates &amp; Invoices:</strong> Generated job number, timestamps, service or fault descriptions, appliance details, technician notes, warranty notes, line items (labor and parts/materials with quantities and unit prices), discounts, payment amounts received, balances, and unfinished job drafts.</li>
+<li><strong>Saved Presets &amp; Preferences:</strong> Saved labor/parts preset items, selected app language (English or Urdu), PDF language and layout preferences, and currency symbol.</li>
+</ul>
+<p>NEXORA ServicePro’s Android manifest sets allowBackup=&quot;false&quot; and configures Android dataExtractionRules to exclude app files, databases, and preferences from Android Auto Backup and device-to-device transfers. Because your records stay only on your phone, we cannot access or recover them if your device is lost, damaged, or uninstalled without a manual backup you exported yourself.</p>
+<h2>3. User-Initiated Backups, PDFs, Printing, and Sharing</h2>
+<p>NEXORA ServicePro exports or shares your records only when you explicitly initiate an action:</p>
+<ul>
+<li><strong>JSON Backups:</strong> When you choose <strong>Export JSON Backup</strong>, the app creates a <code>.json</code> file containing your business profile (including any saved logo), customers, jobs, and line items, and writes it to the destination you select using Android’s system file picker (Storage Access Framework).</li>
+<li><strong>PDF Generation &amp; Private Storage:</strong> Generated Estimates, Job Cards, and Invoices are written to app-private storage (<code>files/pdfs/</code>) for in-app previewing, saving via Android’s file picker (<strong>Save PDF</strong>), printing via Android’s system <strong>Print</strong> framework, or sharing.</li>
+<li><strong>Third-Party Apps (WhatsApp / Android Share Sheet):</strong> When you tap <strong>Share on WhatsApp</strong> or <strong>Share (More Apps)</strong>, Android grants temporary <code>FileProvider</code> read access for the selected PDF and passes it along with a summary message directly to WhatsApp, WhatsApp Business, or the app you pick. Once handed off, that third-party app’s privacy policy governs how it processes the shared file and message.</li>
+</ul>
+<h2>4. Google Play Billing &amp; Bundled Play Components</h2>
+<p>NEXORA ServicePro integrates the official <strong>Google Play Billing Library</strong> (com.android.billingclient:billing-ktx) for an optional one-time Pro unlock purchase when configured with an active Google Play product ID:</p>
+<ul>
+<li>In builds where no Play Console product ID is configured, the Pro purchase UI remains disabled (<code>NotConfigured</code>) and our app code does not initiate a Play Billing connection.</li>
+<li>When Google Play Billing is active, payment processing, purchase receipts, and entitlement checks are handled directly by <strong>Google Play</strong> (<code>com.android.vending.BILLING</code>). NEXORA ServicePro never receives or stores your credit/debit card numbers or Google payment credentials.</li>
+<li>Depending on your build configuration and Google Play services on your device, Google Play Billing and its bundled Google Play / transport dependencies (<code>com.google.android.gms</code>, <code>com.google.android.datatransport</code>) may process purchase records, app/device identifiers, or billing diagnostic data in accordance with the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and <a href="https://play.google.com/intl/en_us/about/play-terms/">Google Play Terms of Service</a>.</li>
+</ul>
+<h2>5. Android Permissions Used</h2>
+<p>NEXORA ServicePro does not request sensitive runtime permissions such as Location, Camera, Contacts, Microphone, Phone State, or Broad Media/Storage access:</p>
+<ul>
+<li><code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code>: Present in the merged manifest for Google Play Billing and its bundled transport/Play dependencies and opening external links (such as this Privacy Policy URL when configured). NEXORA ServicePro’s own application code makes zero backend API calls.</li>
+<li><code>com.android.vending.BILLING</code>: Used for Google Play In-App Billing.</li>
+<li>Package visibility (<code>&lt;queries&gt;</code> for <code>com.whatsapp</code> and <code>com.whatsapp.w4b</code>): Allows NEXORA ServicePro to check whether WhatsApp or WhatsApp Business is installed when you tap <strong>Share on WhatsApp</strong>.</li>
+</ul>
+<h2>6. Data Retention and Deletion</h2>
+<p>All business, customer, job, preset, and generated PDF data stays on your device:</p>
+<ul>
+<li>You can edit or delete individual jobs, delete saved presets, or discard unfinished drafts inside the app at any time. Deleting a job deletes its database records; any previously generated PDF file cached under <code>files/pdfs/</code> stays in app-private storage until overwritten or until app storage is cleared.</li>
+<li>You can overwrite all database records using <strong>Restore Backup File → Replace All</strong>, clear app storage in Android system settings, or uninstall NEXORA ServicePro to remove all local app databases, preferences, and private PDFs.</li>
+<li>Any JSON backups or PDFs you manually saved to external folders (e.g., Downloads) or shared via WhatsApp must be managed or deleted directly in those locations or third-party apps.</li>
+</ul>
+<h2>7. Children’s Privacy</h2>
+<p>NEXORA ServicePro is a business utility intended for adult independent technicians and service providers, and is not directed at children under 13 (or the applicable age of digital consent in your jurisdiction). We do not knowingly collect personal information from children.</p>
+<h2>8. Changes to This Privacy Policy</h2>
+<p>We may update this Privacy Policy as NEXORA ServicePro evolves (for example, when Pro in-app purchases are activated). Any updated version will be published on this page with an updated effective date.</p>
+<h2>9. Contact Us</h2>
+<p>If you have questions about this Privacy Policy or how NEXORA ServicePro handles information, contact:</p>
+<ul>
+<li><strong>Developer:</strong> NEXORA Enterprise Technologies</li>
+<li><strong>Email:</strong> azt807@gmail.com</li>
+</ul>
+</main></body></html>
